@@ -15,19 +15,19 @@ const srt=(a,b)=>CS[a].kind-CS[b].kind||CS[a].name.localeCompare(CS[b].name);
 const say=t=>{$("msg").textContent=t};
 function dl(name,text){try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download=name;a.click()}catch(e){}}
 
-function index(d){CS=d.c.map((r,i)=>({i,name:r[0],r:{code:r[1],rar:r[2],price:r[3],gen:!!r[11]},c:{code:r[4],rar:r[5],price:r[6],gen:!!r[12]},id:r[8],kind:r[9],lc:(r[0]+" "+(r[10]||"")).toLowerCase(),nk:norm(r[0]+r[10])}));
+function index(d){CS=d.c.map((r,i)=>({i,name:r[0],r:{code:r[1],rar:r[2],price:r[3],gen:!!r[11]},c:{code:r[4],rar:r[5],price:r[6],gen:!!r[12]},id:r[8],kind:r[9],arch:r[10]||"",lc:(r[0]+" "+(r[10]||"")).toLowerCase(),nk:norm(r[0]+r[10])}));
  byId={};byName={};CS.forEach(c=>{byId[c.id]=c;byName[norm(c.name)]=c});for(const k in d.i)byId[k]=CS[d.i[k]];
  $("dbs").textContent=(d.v===2?"✅ ":"⚠ Datos desactualizados (build antiguo): vuelve a correr “Actualizar precios y publicar”. ")+CS.length.toLocaleString()+" cartas · precios del "+d.updated;loadAll();drawDeck()}
 async function auto(){try{const r=await fetch("data.json");if(!r.ok)throw 0;index(await r.json())}catch(e){$("dbs").textContent="No se pudieron cargar los precios. Intenta de nuevo en unos minutos."}}
 
 /* ---------- Buscar ---------- */
-const tile=(c,m)=>{const b=pk(c,m);return`<button class="cd" data-i="${c.i}" title="${esc(c.name+" · "+b.rar)}"><img src="${IMG}${c.id}.jpg" alt="${esc(c.name)}" loading="lazy"><span class="rb">${esc(ab(b.rar))}</span><span class="pr">${fm(b)}</span></button>`};
+const tile=(c,m,act)=>{const b=pk(c,m);return`<div class="cd" data-i="${c.i}" title="${esc(c.name+" · "+b.rar)}"><img src="${IMG}${c.id}.jpg" alt="${esc(c.name)}" loading="lazy"><span class="rb">${esc(ab(b.rar))}</span><span class="pr">${fm(b)}</span><button class="qa" data-i="${c.i}" data-a="${act}" title="${act==="add"?"Agregar":"Quitar 1"}">${act==="add"?"+":"−"}</button></div>`};
 function search(){const q=$("q").value.trim().toLowerCase(),nq=norm(q),k=$("kind").value,m=modo();
  if(!q&&k===""){res=[];shown=0;$("grid").innerHTML='<p class="mut">Escribe un nombre o arquetipo, o elige un tipo.</p>';$("more").hidden=true;return}
  res=CS.filter(c=>(k===""||c.kind===+k)&&(!q||c.lc.includes(q)||(nq&&c.nk.includes(nq))));
  if($("sort").value==="p")res.sort((a,b)=>pr(b,m)-pr(a,m));else res.sort((a,b)=>(b.lc.startsWith(q)-a.lc.startsWith(q))||a.name.localeCompare(b.name));
  shown=0;$("grid").innerHTML=res.length?"":'<p class="mut">Sin resultados.</p>';more()}
-function more(){const m=modo(),s=res.slice(shown,shown+PAGE);shown+=s.length;$("grid").insertAdjacentHTML("beforeend",s.map(c=>tile(c,m)).join(""));$("more").hidden=shown>=res.length}
+function more(){const m=modo(),s=res.slice(shown,shown+PAGE);shown+=s.length;$("grid").insertAdjacentHTML("beforeend",s.map(c=>tile(c,m,"add")).join(""));$("more").hidden=shown>=res.length}
 
 /* ---------- Decks ---------- */
 const cnt=c=>SEC.reduce((t,s)=>t+D()[s].filter(x=>x===c.i).length,0);
@@ -40,10 +40,10 @@ function drawDeck(){const m=modo(),d=D(),list=$("view").value==="list";$("dname"
  for(const s of SEC){const L=d[s].slice().sort(srt),sub=L.reduce((t,i)=>t+pr(CS[i],m),0);
   h+=`<h3>${NAMES[s]} <span class="mut">${L.length}/${LIM[s]}${s==="main"&&L.length&&L.length<40?" · mínimo 40":""} · ${usd(sub)}</span></h3>`;
   if(!L.length){h+='<span class="mut">Vacío</span>';continue}
-  if(!list)h+=`<div class="grid sm" data-s="${s}">`+L.map(i=>tile(CS[i],m)).join("")+"</div>";
+  if(!list)h+=`<div class="grid sm" data-s="${s}">`+L.map(i=>tile(CS[i],m,"rm")).join("")+"</div>";
   else{const g=new Map();L.forEach(i=>g.set(i,(g.get(i)||0)+1));
    h+=`<div class="wrap" data-s="${s}"><table><tr><th></th><th>Carta</th><th>Rareza</th><th class="n">Unit.</th><th class="n">Subt.</th></tr>`
-   +[...g].map(([i,q])=>{const b=pk(CS[i],m);return`<tr><td class="n"><button class="g sb" data-i="${i}" data-a="rm">−</button> ${q} <button class="g sb" data-i="${i}" data-a="add">+</button></td><td>${esc(CS[i].name)}</td><td>${esc(b.rar)}</td><td class="n">${fm(b)}</td><td class="n">${usd(b.price*q)}</td></tr>`}).join("")+"</table></div>"}}
+   +[...g].map(([i,q])=>{const b=pk(CS[i],m);return`<tr><td class="n"><button class="g sb" data-i="${i}" data-a="rm">−</button> ${q} <button class="g sb" data-i="${i}" data-a="add">+</button></td><td class="nm" data-i="${i}">${esc(CS[i].name)}</td><td>${esc(b.rar)}</td><td class="n">${fm(b)}</td><td class="n">${usd(b.price*q)}</td></tr>`}).join("")+"</table></div>"}}
  const st=stats(d,m);$("tot").textContent=(st.est?"~":"")+usd(st.total);$("deck").innerHTML=h;drawRank();saveAll()}
 function drawRank(){const m=modo();
  $("rank").innerHTML=decks.map((d,k)=>({k,d,...stats(d,m)})).sort((a,b)=>b.total-a.total).map((x,j)=>`<button class="rk${x.k===cur?" on":""}" data-k="${x.k}"><span>${j+1}. ${esc(x.d.name||"Sin nombre")} <span class="mut">(${x.n})</span></span><span>${x.est?"~":""}${usd(x.total)}</span></button>`).join("")}
@@ -67,12 +67,37 @@ function splitText(t){const out=[];let cur={name:"Deck pegado",text:""};
  for(const l of t.split(/\r?\n/)){const m=l.match(/^==\s*(.+?)\s*=*\s*$/);if(m){if(cur.text.trim())out.push(cur);cur={name:m[1],text:""}}else cur.text+=l+"\n"}
  if(cur.text.trim())out.push(cur);return out}
 
+/* ---------- Detalle de carta ---------- */
+const KINDS=["Monstruo","Hechizo","Trampa","Extra Deck"];
+let PD,PDp,openI=-1;
+function ensure(){if(!PDp)PDp=fetch("prints.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{PD=j.p},()=>{PD=null});return PDp}
+document.body.insertAdjacentHTML("beforeend",'<div id="dlg" hidden><div class="dbox"><button class="g dx" id="dclose">Cerrar</button><div id="dbody"></div></div></div>');
+const closeCard=()=>{$("dlg").hidden=true;openI=-1};
+$("dclose").onclick=closeCard;$("dlg").onclick=e=>{if(e.target.id==="dlg")closeCard()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCard()});
+async function openCard(i){openI=i;$("dlg").hidden=false;renderCard();await ensure();if(openI===i)renderCard()}
+function renderCard(msg){const c=CS[openI],d=D(),n=s=>d[s].filter(x=>x===c.i).length,ps=PD&&PD[c.i];
+ let h=`<div class="dh"><img src="${IMG}${c.id}.jpg" alt="${esc(c.name)}"><div><h2>${esc(c.name)}</h2><p class="mut">${KINDS[c.kind]}${c.arch?" · "+esc(c.arch):""}</p>
+<p class="mut">En “${esc(d.name||"deck")}”: Main ${n("main")} · Extra ${n("extra")} · Side ${n("side")}</p>
+<div class="row"><button id="dadd">Agregar</button><button class="g" id="drm">Quitar 1</button></div><p class="warn">${esc(msg||"")}</p></div></div>
+<h3>Impresiones${ps?" ("+ps.length+")":""}</h3>`;
+ if(PD===undefined)h+='<p class="mut">Cargando…</p>';
+ else if(!ps)h+='<p class="mut">No hay detalle de impresiones para esta carta.</p>';
+ else{const r=c.r,k=c.c;
+  h+='<div class="wrap" style="max-height:42vh;overflow:auto"><table><tr><th>Set</th><th>Código</th><th>Rareza</th><th class="n">Precio</th></tr>'+ps.map(x=>{
+   const tag=(x[1]===r.code&&x[2]===r.rar&&x[3]===r.price?" ★":"")+(x[1]===k.code&&x[2]===k.rar&&x[3]===k.price?" 💰":"");
+   return`<tr><td>${esc(x[0])}${x[4]?` <span class="mut">(${esc(x[4])})</span>`:""}</td><td>${esc(x[1])}</td><td>${esc(x[2])}${tag}</td><td class="n">${x[3]?(x[5]?"~":"")+usd(x[3]):"s/p"}</td></tr>`}).join("")
+   +'</table></div><p class="mut">★ = versión usada en “Mayor rareza” · 💰 = versión usada en “Impresión más cara”</p>'}
+ $("dbody").innerHTML=h;
+ $("dadd").onclick=()=>{add(c);const t=$("msg").textContent;renderCard(t)};
+ $("drm").onclick=()=>{for(const s of SEC){const q=D()[s].indexOf(c.i);if(q>=0){D()[s].splice(q,1);break}}say("");drawDeck();renderCard()}}
+
 /* ---------- Eventos ---------- */
 let t;$("q").oninput=()=>{clearTimeout(t);t=setTimeout(search,200)};$("kind").onchange=$("sort").onchange=search;$("more").onclick=more;
 $("bmodo").onchange=()=>{search();drawDeck()};$("view").onchange=drawDeck;
-$("grid").onclick=e=>{const b=e.target.closest(".cd");if(b)add(CS[b.dataset.i])};
-$("deck").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;const i=+b.dataset.i,s=b.closest("[data-s]").dataset.s;
- if(b.dataset.a==="add")return add(CS[i],s);const k=D()[s].indexOf(i);if(k>=0){D()[s].splice(k,1);say("");drawDeck()}};
+$("grid").onclick=e=>{const q=e.target.closest(".qa");if(q)return add(CS[q.dataset.i]);const b=e.target.closest(".cd");if(b)openCard(+b.dataset.i)};
+$("deck").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;const i=+b.dataset.i,a=b.dataset.a;if(!a)return openCard(i);const s=b.closest("[data-s]").dataset.s;
+ if(a==="add")return add(CS[i],s);const k=D()[s].indexOf(i);if(k>=0){D()[s].splice(k,1);say("");drawDeck()}};
 $("rank").onclick=e=>{const b=e.target.closest("[data-k]");if(b){cur=+b.dataset.k;say("");drawDeck()}};
 $("dname").oninput=()=>{D().name=$("dname").value;drawRank();saveAll()};
 $("new").onclick=()=>{decks.push(newDeck("Deck "+(decks.length+1)));cur=decks.length-1;say("");drawDeck()};
