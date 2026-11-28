@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YGO · Constructor y precio de decks</title>
+<link rel="stylesheet" href="style.css"></head><body><main>
+<h1>🃏 Constructor y precio de decks</h1>
+<p class="s">Arma o importa varios decks, mira la rareza y el precio de cada carta y compara cuál sale más caro.</p>
+<div class="box"><span id="dbs" class="mut">Cargando precios…</span>
+<div class="row"><label style="margin:0">Versión:
+<select id="bmodo"><option value="rara">Mayor rareza</option><option value="caro">Impresión más cara</option></select></label>
+<label style="margin:0">Vista del deck:
+<select id="view"><option value="img">Imágenes</option><option value="list">Lista</option></select></label></div>
+<p class="mut" style="margin:8px 0 0">Siglas = rareza (pasa el cursor para ver el nombre completo). “~” = precio estimado: esa impresión no tiene precio propio en la base.</p></div>
+
+<div class="cols">
+<div class="box"><h2>Buscar cartas</h2>
+<input type="text" id="q" placeholder="Nombre o arquetipo: Ash Blossom, Snake-Eye…" autocomplete="off">
+<div class="row"><select id="kind"><option value="">Todas</option><option value="0">Monstruos</option><option value="1">Hechizos</option><option value="2">Trampas</option><option value="3">Extra Deck</option></select>
+<select id="sort"><option value="n">Orden: nombre</option><option value="p">Orden: precio ↓</option></select>
+<label style="margin:0;font-weight:400"><input type="checkbox" id="toside"> Agregar al side</label></div>
+<p class="mut" style="margin:8px 0">Toca una carta para agregarla al deck activo (máx. 3 copias).</p>
+<div id="grid" class="grid"></div><div class="row"><button class="g" id="more" hidden>Mostrar más</button></div></div>
+
+<div>
+<div class="box"><h2>Deck activo</h2>
+<input type="text" id="dname" placeholder="Nombre del deck">
+<div class="row"><span>Precio:</span><span class="tot" id="tot">$0.00</span></div>
+<div class="row"><button class="g" id="new">Nuevo</button><button class="g" id="del">Eliminar</button><button class="g" id="clr">Vaciar</button><button class="g" id="exp">Exportar .ydk</button></div>
+<div id="msg" class="warn" style="margin-top:8px"></div><div id="deck"></div></div>
+
+<div class="box"><h2>Todos mis decks (ordenados por precio)</h2><div id="rank"></div>
+<div class="row"><label class="fb" style="margin:0">Importar .ydk / .txt<input type="file" id="imp" accept=".ydk,.txt" multiple hidden></label>
+<button class="g" id="ptog">Pegar listas</button><button class="g" id="expcsv">Descargar CSV</button></div>
+<div id="paste" hidden><p class="mut" style="margin:10px 0 6px">Una carta por línea (“3 Ash Blossom &amp; Joyous Spring”). Separa decks con una línea <code>== Nombre del deck ==</code></p>
+<textarea id="txt" placeholder="== Snake-Eye&#10;3 Snake-Eye Ash&#10;3 Ash Blossom &amp; Joyous Spring"></textarea>
+<div class="row"><button id="padd">Agregar decks</button></div></div></div>
+</div></div>
+<p class="mut">Precios en USD (aprox., por impresión según YGOPRODeck/TCGplayer). La escala de rareza es subjetiva; “impresión más cara” es la métrica más objetiva. Las cartas con poca liquidez pueden inflar el total.</p>
+</main>
+<script src="app.js"></script></body></html>
