@@ -2,39 +2,60 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>YGO · Constructor y precio de decks</title>
-<meta name="theme-color" content="#0a0a0a">
-<link rel="stylesheet" href="style.css"></head><body><main>
-<h1>Constructor y precio de decks</h1>
-<p class="s">Arma o importa varios decks, mira la rareza y el precio de cada carta y compara cuál sale más caro.</p>
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="style.css"></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cardback" viewBox="0 0 60 88"><rect x="2" y="2" width="56" height="84" fill="#111" stroke="#c8102e" stroke-width="3"/><rect x="8" y="8" width="44" height="72" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M30 22L49 44L30 66L11 44Z" fill="#c8102e"/><path d="M30 33L40 44L30 55L20 44Z" fill="#111" stroke="#fff" stroke-width="1.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="M15 15L21 21"/></g></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-new" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M12 11v6M9 14h6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-clear" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8l8 8M16 8l-8 8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-paste" viewBox="0 0 24 24"><path d="M8 4h8v3H8zM6 5H4v16h16V5h-2M8 12h8M8 16h6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><path d="M8 7h12v15H8zM4 3h12v2M4 3v15h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-main" viewBox="0 0 24 24"><path d="M8 7h12v15H8zM4 3h12v2M4 3v15h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-extra" viewBox="0 0 24 24"><path d="M12 2l9 10-9 10-9-10zM12 7l4 5-4 5-4-5z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-side" viewBox="0 0 24 24"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9zM8 8h.01" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+</defs></svg>
+<header class="top"><div class="in"><svg class="logo" aria-hidden="true"><use href="#i-cardback"/></svg>
+<div><h1>Constructor y precio de decks</h1><p>Arma o importa varios decks, mira la rareza y el precio de cada carta y compara cuál sale más caro.</p></div>
+<svg class="fan" viewBox="0 0 140 90" aria-hidden="true"><g transform="rotate(-16 40 80)"><use href="#i-cardback" x="22" y="6" width="44" height="64"/></g><g><use href="#i-cardback" x="48" y="2" width="44" height="64"/></g><g transform="rotate(16 100 80)"><use href="#i-cardback" x="74" y="6" width="44" height="64"/></g></svg></div></header>
+<main>
 <div class="box"><span id="dbs" class="mut">Cargando precios…</span>
-<div class="row"><label style="margin:0">Versión:
+<div class="row"><label style="margin:0"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Versión:
 <select id="bmodo"><option value="rara">Mayor rareza</option><option value="caro">Impresión más cara</option></select></label>
-<label style="margin:0">Vista del deck:
+<label style="margin:0"><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg>Vista del deck:
 <select id="view"><option value="img">Imágenes</option><option value="list">Lista</option></select></label></div>
 <p class="mut" style="margin:8px 0 0">Siglas = rareza (pasa el cursor para ver el nombre completo). “~” = precio estimado: esa impresión no tiene precio propio en la base.</p></div>
 
 <div class="cols">
-<div class="box"><h2>Buscar cartas</h2>
+<div class="box"><h2><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Buscar cartas</h2>
 <input type="text" id="q" placeholder="Nombre o arquetipo: Ash Blossom, Snake-Eye…" autocomplete="off">
 <div class="row"><select id="kind"><option value="">Todas</option><option value="0">Monstruos</option><option value="1">Hechizos</option><option value="2">Trampas</option><option value="3">Extra Deck</option></select>
 <select id="sort"><option value="n">Orden: nombre</option><option value="p">Orden: precio ↓</option></select>
 <label style="margin:0;font-weight:400"><input type="checkbox" id="toside"> Agregar al side</label></div>
 <p class="mut" style="margin:8px 0">Toca una carta para ver su detalle, o usa el botón + para agregarla al deck activo (máx. 3 copias).</p>
-<div id="grid" class="grid"></div><div class="row"><button class="g" id="more" hidden>Mostrar más</button></div></div>
+<div id="grid" class="grid"></div><div class="row"><button class="g" id="more" hidden><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Mostrar más</button></div></div>
 
 <div>
-<div class="box"><h2>Deck activo</h2>
+<div class="box"><h2><svg class="i" aria-hidden="true"><use href="#i-main"/></svg>Deck activo</h2>
 <input type="text" id="dname" placeholder="Nombre del deck">
 <div class="row"><span>Precio:</span><span class="tot" id="tot">$0.00</span></div>
-<div class="row"><button class="g" id="new">Nuevo</button><button class="g" id="del">Eliminar</button><button class="g" id="clr">Vaciar</button><button class="g" id="exp">Exportar .ydk</button></div>
+<div class="row"><button class="g" id="new"><svg class="i" aria-hidden="true"><use href="#i-new"/></svg>Nuevo</button><button class="g" id="del"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Eliminar</button><button class="g" id="clr"><svg class="i" aria-hidden="true"><use href="#i-clear"/></svg>Vaciar</button><button class="g" id="exp"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Exportar .ydk</button></div>
 <div id="msg" class="warn" style="margin-top:8px"></div><div id="deck"></div></div>
 
-<div class="box"><h2>Todos mis decks (ordenados por precio)</h2><div id="rank"></div>
-<div class="row"><label class="fb" style="margin:0">Importar .ydk / .txt<input type="file" id="imp" accept=".ydk,.txt" multiple hidden></label>
-<button class="g" id="ptog">Pegar listas</button><button class="g" id="expcsv">Descargar CSV</button></div>
+<div class="box"><h2><svg class="i" aria-hidden="true"><use href="#i-table"/></svg>Todos mis decks (por precio)</h2><div id="rank"></div>
+<div class="row"><label class="fb" style="margin:0"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg>Importar .ydk / .txt<input type="file" id="imp" accept=".ydk,.txt" multiple hidden></label>
+<button class="g" id="ptog"><svg class="i" aria-hidden="true"><use href="#i-paste"/></svg>Pegar listas</button><button class="g" id="expcsv"><svg class="i" aria-hidden="true"><use href="#i-table"/></svg>Descargar CSV</button></div>
 <div id="paste" hidden><p class="mut" style="margin:10px 0 6px">Una carta por línea (“3 Ash Blossom &amp; Joyous Spring”). Separa decks con una línea <code>== Nombre del deck ==</code></p>
 <textarea id="txt" placeholder="== Snake-Eye&#10;3 Snake-Eye Ash&#10;3 Ash Blossom &amp; Joyous Spring"></textarea>
-<div class="row"><button id="padd">Agregar decks</button></div></div></div>
+<div class="row"><button id="padd"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Agregar decks</button></div></div></div>
 </div></div>
 <p class="mut">Precios en USD (aprox., por impresión según YGOPRODeck/TCGplayer). La escala de rareza es subjetiva; “impresión más cara” es la métrica más objetiva. Las cartas con poca liquidez pueden inflar el total.</p>
 </main>
