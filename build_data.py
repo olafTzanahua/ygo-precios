@@ -14,7 +14,7 @@ UA = "ygo-precios/1.0"
 
 # Si una impresión existe en "Unlimited" y en "1st Edition", usa el precio Unlimited (la versión estándar).
 # Si solo existe en 1st Edition/Limited (típico de sets modernos), usa ese. Pon False para usar siempre el MÁS ALTO.
-PREFER_UNLIMITED = True
+PREFER_UNLIMITED = False
 
 # De menos a más rara. Subjetivo: edítalo y vuelve a correr el build.
 ORDER = ["Common", "Short Print", "Super Short Print", "Rare", "Super Rare", "Ultra Rare",
