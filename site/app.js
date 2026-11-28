@@ -17,7 +17,7 @@ function dl(name,text){try{const a=document.createElement("a");a.href=URL.create
 
 function index(d){CS=d.c.map((r,i)=>({i,name:r[0],r:{code:r[1],rar:r[2],price:r[3],gen:!!r[11]},c:{code:r[4],rar:r[5],price:r[6],gen:!!r[12]},id:r[8],kind:r[9],arch:r[10]||"",lc:(r[0]+" "+(r[10]||"")).toLowerCase(),nk:norm(r[0]+r[10])}));
  byId={};byName={};CS.forEach(c=>{byId[c.id]=c;byName[norm(c.name)]=c});for(const k in d.i)byId[k]=CS[d.i[k]];
- $("dbs").textContent=(d.v===2?"✅ ":"⚠ Datos desactualizados (build antiguo): vuelve a correr “Actualizar precios y publicar”. ")+CS.length.toLocaleString()+" cartas · precios del "+d.updated;loadAll();drawDeck()}
+ $("dbs").textContent=(d.v===2?"● ":"▲ Datos desactualizados (build antiguo): vuelve a correr “Actualizar precios y publicar”. ")+CS.length.toLocaleString()+" cartas · precios del "+d.updated;loadAll();drawDeck()}
 async function auto(){try{const r=await fetch("data.json");if(!r.ok)throw 0;index(await r.json())}catch(e){$("dbs").textContent="No se pudieron cargar los precios. Intenta de nuevo en unos minutos."}}
 
 /* ---------- Buscar ---------- */
@@ -85,9 +85,9 @@ function renderCard(msg){const c=CS[openI],d=D(),n=s=>d[s].filter(x=>x===c.i).le
  else if(!ps)h+='<p class="mut">No hay detalle de impresiones para esta carta.</p>';
  else{const r=c.r,k=c.c;
   h+='<div class="wrap" style="max-height:42vh;overflow:auto"><table><tr><th>Set</th><th>Código</th><th>Rareza</th><th class="n">Precio</th></tr>'+ps.map(x=>{
-   const tag=(x[1]===r.code&&x[2]===r.rar&&x[3]===r.price?" ★":"")+(x[1]===k.code&&x[2]===k.rar&&x[3]===k.price?" 💰":"");
+   const tag=(x[1]===r.code&&x[2]===r.rar&&x[3]===r.price?" ★":"")+(x[1]===k.code&&x[2]===k.rar&&x[3]===k.price?" ◆":"");
    return`<tr><td>${esc(x[0])}${x[4]?` <span class="mut">(${esc(x[4])})</span>`:""}</td><td>${esc(x[1])}</td><td>${esc(x[2])}${tag}</td><td class="n">${x[3]?(x[5]?"~":"")+usd(x[3]):"s/p"}</td></tr>`}).join("")
-   +'</table></div><p class="mut">★ = versión usada en “Mayor rareza” · 💰 = versión usada en “Impresión más cara”</p>'}
+   +'</table></div><p class="mut">★ = versión usada en “Mayor rareza” · ◆ = versión usada en “Impresión más cara”</p>'}
  $("dbody").innerHTML=h;
  $("dadd").onclick=()=>{add(c);const t=$("msg").textContent;renderCard(t)};
  $("drm").onclick=()=>{for(const s of SEC){const q=D()[s].indexOf(c.i);if(q>=0){D()[s].splice(q,1);break}}say("");drawDeck();renderCard()}}
