@@ -1,4 +1,4 @@
-const IMG="https://github.com/olafTzanahua/ygo-images";
+const IMG="https://olaftzanahua.github.io/ygo-images/";
 const SEC=["main","extra","side"],NAMES={main:"Main Deck",extra:"Extra Deck",side:"Side Deck"},LIM={main:60,extra:15,side:15},PAGE=36;
 const AB={"Common":"C","Short Print":"SP","Super Short Print":"SSP","Rare":"R","Super Rare":"SR","Ultra Rare":"UR","Secret Rare":"ScR","Ultimate Rare":"UtR","Ghost Rare":"GR","Gold Rare":"GLR","Premium Gold Rare":"PGR","Gold Secret Rare":"GScR","Platinum Rare":"PlR","Platinum Secret Rare":"PScR","Prismatic Secret Rare":"PSR","Quarter Century Secret Rare":"QCSR","Starlight Rare":"StR","Collector's Rare":"CR","Extra Secret Rare":"ExScR","Mosaic Rare":"MR","Shatterfoil Rare":"SfR","Starfoil Rare":"SfoR","Ghost/Gold Rare":"GGR","10000 Secret Rare":"10KScR","Sin impresiones":"—"};
 const $=id=>document.getElementById(id);
